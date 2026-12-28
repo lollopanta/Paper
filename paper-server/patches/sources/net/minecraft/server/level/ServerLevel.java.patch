@@ -1247,6 +1247,20 @@
              if (this.sendParticles(player, overrideLimiter, x, y, z, packet)) {
                  result++;
              }
+@@ -1578,9 +_,12 @@
+             );
+     }
+ 
++    private @Nullable WorldBorder cachedWorldBorder; // Paper - cache world border lookup
++
+     @Override
+     public WorldBorder getWorldBorder() {
+-        WorldBorder worldBorder = this.getDataStorage().computeIfAbsent(WorldBorder.TYPE);
++        WorldBorder worldBorder = this.cachedWorldBorder; // Paper - cache world border lookup
++        if (worldBorder == null) worldBorder = this.cachedWorldBorder = this.getDataStorage().computeIfAbsent(WorldBorder.TYPE); // Paper - cache world border lookup
+         worldBorder.applyInitialSettings(this.levelData.getGameTime());
+         return worldBorder;
+     }
 @@ -1606,11 +_,34 @@
  
      @Override

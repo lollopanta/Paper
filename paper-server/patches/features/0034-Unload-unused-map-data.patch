@@ -325,10 +325,10 @@ index d5166554ed78e5cc69308effdf271f9c3cce4d20..1ffc409a1cbbee3379ebb1193f84b618
              this.savedDataStorage.saveAndJoin();
          } else {
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index f5cb502f6b481438cfa109a299d37c6fab890791..088a2b73113a7dca4406dd5c1b18e9bea5523529 100644
+index 9abc9758a7fbdf9fbe59a8f8790b979704e050a6..6f58a28a5359e09a9e5690267a633ed2b7d9dcb9 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -2569,34 +2569,11 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2572,34 +2572,11 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
  
      @Override
      public @Nullable MapItemSavedData getMapData(final MapId id) {
