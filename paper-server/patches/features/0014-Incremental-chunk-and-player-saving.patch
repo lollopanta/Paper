@@ -83,10 +83,10 @@ index eca178f54d61854252e818c312d771f9176ff496..abe630530efd272460b7cc4280c2cbad
          ProfilerFiller profiler = Profiler.get();
          this.server.spark.executeMainThreadTasks(); // Paper - spark
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index f9f360def5b1d1b82d2ad7ea218cd870309503c0..0ddfb127b30ba9ac5170536161ba3d7f850a64a1 100644
+index 734305ac1fade8909b6095c64188fdc333e5848e..4238952c4f655af7ac4a04075d2595b7d0f3e973 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -1471,6 +1471,15 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1472,6 +1472,15 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
      public boolean mayInteract(final Entity entity, final BlockPos pos) {
          return !(entity instanceof Player player && (this.server.isUnderSpawnProtection(this, pos, player) || !this.getWorldBorder().isWithinBounds(pos)));
      }

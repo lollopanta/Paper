@@ -276,6 +276,14 @@
      }
  
      @Override
+@@ -349,6 +_,7 @@
+     public EnvironmentAttributeSystem setEnvironmentAttributes(final EnvironmentAttributeSystem environmentAttributes) {
+         EnvironmentAttributeSystem previous = this.environmentAttributes;
+         this.environmentAttributes = environmentAttributes;
++        this.environmentAttributesReplaced = true; // Paper - skip mob spawn cost lookup
+         return previous;
+     }
+ 
 @@ -369,11 +_,26 @@
          int percentage = this.getGameRules().get(GameRules.PLAYERS_SLEEPING_PERCENTAGE);
          if (this.sleepStatus.areEnoughSleeping(percentage) && this.sleepStatus.areEnoughDeepSleeping(percentage, this.players)) {
@@ -1247,11 +1255,41 @@
              if (this.sendParticles(player, overrideLimiter, x, y, z, packet)) {
                  result++;
              }
-@@ -1578,9 +_,12 @@
+@@ -1578,9 +_,42 @@
              );
      }
  
 +    private @Nullable WorldBorder cachedWorldBorder; // Paper - cache world border lookup
++
++    // Paper start - skip mob spawn cost lookup
++    private java.util.@Nullable Set<net.minecraft.world.entity.EntityType<?>> spawnCostTypes;
++    private boolean environmentAttributesReplaced; // their spawn costs are unknown, so never skip the lookup
++
++    // Spawn costs can only come from dimension, biome or timeline attributes, all fixed once registries are loaded
++    public boolean mayHaveSpawnCost(final net.minecraft.world.entity.EntityType<?> type) {
++        if (this.environmentAttributesReplaced) return true;
++        if (this.spawnCostTypes == null) {
++            final java.util.Set<net.minecraft.world.entity.EntityType<?>> types = new java.util.HashSet<>();
++            java.util.stream.Stream.of(
++                java.util.stream.Stream.of(this.dimensionType().attributes()),
++                this.registryAccess().lookupOrThrow(Registries.BIOME).listElements().map(biome -> biome.value().getAttributes())
++            ).flatMap(java.util.function.Function.identity()).forEach(attributes -> {
++                final var entry = attributes.get(net.minecraft.world.attribute.EnvironmentAttributes.NATURAL_MOB_SPAWNS);
++                if (entry == null) return;
++                if (entry.argument() instanceof net.minecraft.world.level.biome.MobSpawnSettings settings) {
++                    types.addAll(settings.allSpawnCosts().keySet());
++                } else {
++                    types.addAll(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.stream().toList()); // unknown modifier, never skip
++                }
++            });
++            if (this.dimensionType().timelines().stream().anyMatch(timeline -> timeline.value().attributes().contains(net.minecraft.world.attribute.EnvironmentAttributes.NATURAL_MOB_SPAWNS))) {
++                types.addAll(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.stream().toList());
++            }
++            this.spawnCostTypes = types;
++        }
++        return this.spawnCostTypes.contains(type);
++    }
++    // Paper end - skip mob spawn cost lookup
 +
      @Override
      public WorldBorder getWorldBorder() {

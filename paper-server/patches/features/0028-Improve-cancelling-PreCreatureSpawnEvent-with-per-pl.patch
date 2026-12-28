@@ -72,10 +72,10 @@ index 6937ae7d1c3a75b49dc2e54d07c3d154e00902ef..77b40e5c9970ea4f00c0a9f88a0ba9a2
      public @Nullable String lastKnownName; // Better rename detection
      public String displayName;
 diff --git a/net/minecraft/world/level/NaturalSpawner.java b/net/minecraft/world/level/NaturalSpawner.java
-index 1732f29b27b23d6ee7315d19c888468da88dbb09..33633872caf02e0f69451c3f9a7e87bbab6f74ec 100644
+index 61b8ce7114772f3486091f6a72a73a02992d8a0b..0e8a44a289f0c4b24588228a045b4c5b05e14ffd 100644
 --- a/net/minecraft/world/level/NaturalSpawner.java
 +++ b/net/minecraft/world/level/NaturalSpawner.java
-@@ -298,6 +298,11 @@ public final class NaturalSpawner {
+@@ -300,6 +300,11 @@ public final class NaturalSpawner {
  
                              // Paper start - PreCreatureSpawnEvent
                              PreSpawnStatus doSpawning = isValidSpawnPostitionForType(level, mobCategory, structureManager, generator, currentSpawnData, pos, nearestPlayerDistanceSqr);
