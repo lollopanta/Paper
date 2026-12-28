@@ -90,7 +90,7 @@ index e0713a1964b292ce59378e8d53cf2e110a68c7b9..6937ae7d1c3a75b49dc2e54d07c3d154
      public @Nullable String lastKnownName; // Better rename detection
      public String displayName;
 diff --git a/net/minecraft/world/level/NaturalSpawner.java b/net/minecraft/world/level/NaturalSpawner.java
-index 3d2a7aa20e2d2aa25fe4ab710aba4207171db0f1..61b8ce7114772f3486091f6a72a73a02992d8a0b 100644
+index 1ed505fd601ac9c3cfd0b4d88ef5f3042c8e336d..e4761ffdbe89d61a16a85adb3df516e06eb286ec 100644
 --- a/net/minecraft/world/level/NaturalSpawner.java
 +++ b/net/minecraft/world/level/NaturalSpawner.java
 @@ -68,6 +68,18 @@ public final class NaturalSpawner {
@@ -240,7 +240,7 @@ index 3d2a7aa20e2d2aa25fe4ab710aba4207171db0f1..61b8ce7114772f3486091f6a72a73a02
                                          return;
                                      }
  
-@@ -585,7 +663,7 @@ public final class NaturalSpawner {
+@@ -587,7 +665,7 @@ public final class NaturalSpawner {
              this.spawnPotential.addCharge(pos, charge);
              MobCategory category = type.getCategory();
              this.mobCategoryCounts.addTo(category, 1);
