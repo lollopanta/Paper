@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/EntityGetter.java
 +++ b/net/minecraft/world/level/EntityGetter.java
-@@ -71,6 +_,12 @@
+@@ -71,22 +_,44 @@
          return shapes.build();
      }
  
@@ -13,31 +13,42 @@
      default @Nullable Player getNearestPlayer(final double x, final double y, final double z, final double range, final @Nullable Predicate<Entity> predicate) {
          double best = -1.0;
          Player result = null;
-@@ -88,6 +_,24 @@
-         return result;
-     }
  
+         for (Player player : this.players()) {
++            double dist = player.distanceToSqr(x, y, z); // Paper - optimise nearest player lookup: cheap distance check before the predicate
++            if ((range < 0.0 || dist < range * range) && (best == -1.0 || dist < best) && (predicate == null || predicate.test(player))) { // Paper - optimise nearest player lookup
++                best = dist;
++                result = player;
++            }
++        }
++
++        return result;
++    }
++
 +    // Paper start
 +    default List<org.bukkit.entity.HumanEntity> findNearbyBukkitPlayers(double x, double y, double z, double range, @Nullable Predicate<Entity> predicate) {
 +        ImmutableList.Builder<org.bukkit.entity.HumanEntity> players = ImmutableList.builder();
 +
 +        for (Player player : this.players()) {
-+            if (predicate == null || predicate.test(player)) {
-+                double dist = player.distanceToSqr(x, y, z);
+             if (predicate == null || predicate.test(player)) {
+                 double dist = player.distanceToSqr(x, y, z);
+-                if ((range < 0.0 || dist < range * range) && (best == -1.0 || dist < best)) {
+-                    best = dist;
+-                    result = player;
 +
 +                if (range < 0.0 || dist < range * range) {
 +                    players.add(player.getBukkitEntity());
-+                }
-+            }
-+        }
-+
+                 }
+             }
+         }
+ 
+-        return result;
 +        return players.build();
-+    }
+     }
 +    // Paper end
-+
+ 
      default @Nullable Player getNearestPlayer(final Entity source, final double maxDist) {
          return this.getNearestPlayer(source.getX(), source.getY(), source.getZ(), maxDist, false);
-     }
 @@ -97,6 +_,25 @@
          return this.getNearestPlayer(x, y, z, maxDist, predicate);
      }
